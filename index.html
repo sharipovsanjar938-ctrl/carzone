@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5c400">
+  <meta name="description" content="CARZONE.UZ — O'zbekistonda avtomobil sotib olish va sotishning qulay usuli.">
+  <title>CARZONE.UZ — Avtomobil bozori</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="CARZONE.UZ bosh sahifa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none"><path d="M5 17.5 7.3 11a2 2 0 0 1 1.9-1.3h9.6a2 2 0 0 1 1.9 1.3l2.3 6.5v4H5v-4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 16h14M8 21.5v2m12-2v2M8 13h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="8.5" cy="18.5" r="1" fill="currentColor"/><circle cx="19.5" cy="18.5" r="1" fill="currentColor"/></svg>
+        </span>
+        <span>CARZONE<span class="brand-dot">.</span>UZ</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <a class="nav-link active" href="#home">Bosh sahifa</a>
+        <a class="nav-link" href="#cars">Avtomobillar</a>
+        <a class="nav-link" href="#sell">E'lon joylashtirish</a>
+      </nav>
+      <button class="button button-dark header-login" type="button" data-open-login>
+        Kirish <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ISHONCHLI AVTOMOBIL BOZORI</div>
+          <h1>O'zingizga mos<br>avtomobilni <span>toping.</span></h1>
+          <p class="hero-description">Yangi avtomobilingizga bir qadam yaqinroqsiz. O'zbekiston bo'ylab minglab e'lonlar orasidan tanlang.</p>
+          <div class="hero-stats">
+            <div><strong id="listing-count">06</strong><span>ta avtomobil</span></div>
+            <div class="stat-separator"></div>
+            <div><strong>100%</strong><span>qulay qidiruv</span></div>
+          </div>
+        </div>
+        <div class="hero-image-wrap">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Zamonaviy avtomobil yo'lda" fetchpriority="high">
+          <div class="hero-image-shade"></div>
+          <div class="hero-image-caption"><span class="caption-dot"></span> YANGI AVTOMOBILINGIZ SHU YERDA</div>
+          <div class="hero-index"><strong>01</strong><span> / 06</span></div>
+        </div>
+        <form class="search-panel" id="search-form">
+          <label class="search-field search-keyword">
+            <span class="field-label">QIDIRUV</span>
+            <span class="input-with-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+              <input id="search-query" type="search" placeholder="Marka yoki model">
+            </span>
+          </label>
+          <label class="search-field">
+            <span class="field-label">MARKA</span>
+            <select id="search-brand">
+              <option value="">Barcha markalar</option>
+              <option>Chevrolet</option><option>Kia</option><option>Hyundai</option><option>Toyota</option><option>Boshqa</option>
+            </select>
+          </label>
+          <label class="search-field price-field">
+            <span class="field-label">NARXGACHA</span>
+            <select id="search-price">
+              <option value="">Cheklanmagan</option>
+              <option value="20000">20 000 $ gacha</option>
+              <option value="30000">30 000 $ gacha</option>
+              <option value="40000">40 000 $ gacha</option>
+            </select>
+          </label>
+          <button class="button button-yellow search-button" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+            Qidirish
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="cars-section section-pad" id="cars">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> SIZ UCHUN TANLANDI</div>
+            <h2>Ommabop avtomobillar<span class="heading-dot">.</span></h2>
+          </div>
+          <p class="section-note">Yaxshi tanlov — ishonchli safarning boshlanishi.</p>
+        </div>
+        <div class="cars-toolbar">
+          <p id="results-label">Barcha avtomobillar <span>(6)</span></p>
+          <button type="button" class="reset-filter" id="reset-filter">Filtrlarni tozalash <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="car-grid" id="car-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon">⌕</div>
+          <h3>Avtomobillar topilmadi</h3>
+          <p>Boshqa marka yoki narxni tanlab ko'ring.</p>
+          <button class="button button-dark" type="button" id="empty-reset">Filtrlarni tozalash</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sell-section section-pad" id="sell">
+      <div class="container sell-layout">
+        <div class="sell-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> SOTISH OSON</div>
+          <h2>Avtomobilingizni<br><span>tez va oson</span> soting.</h2>
+          <p>Bir necha daqiqada e'lon joylashtiring. Xaridorlar sizni o'zlari topishadi.</p>
+          <div class="sell-benefit"><span>01</span> E'lonni bepul joylashtiring</div>
+          <div class="sell-benefit"><span>02</span> To'g'ridan-to'g'ri xaridor bilan bog'laning</div>
+          <div class="sell-benefit"><span>03</span> Tez va qulay savdo qiling</div>
+        </div>
+        <form class="listing-form" id="listing-form">
+          <div class="form-heading">
+            <div><span class="form-kicker">YANGI E'LON</span><h3>Avtomobil haqida</h3></div>
+            <span class="demo-badge">DEMO</span>
+          </div>
+          <div class="form-grid">
+            <label class="form-control"><span>Marka</span>
+              <select id="listing-brand" required>
+                <option value="">Markani tanlang</option>
+                <option>Chevrolet</option><option>Kia</option><option>Hyundai</option><option>Toyota</option><option>Boshqa</option>
+              </select>
+            </label>
+            <label class="form-control"><span>Model</span><input id="listing-model" type="text" placeholder="Masalan, Cobalt" maxlength="40" required></label>
+            <label class="form-control"><span>Ishlab chiqarilgan yil</span>
+              <select id="listing-year" required></select>
+            </label>
+            <label class="form-control"><span>Narxi (USD)</span><input id="listing-price" type="number" min="1" max="10000000" placeholder="Masalan, 18 500" required></label>
+            <label class="form-control"><span>Probeg (km)</span><input id="listing-mileage" type="number" min="0" max="2000000" placeholder="Masalan, 45 000" required></label>
+            <label class="form-control"><span>Shahar</span><input id="listing-city" type="text" maxlength="40" placeholder="Masalan, Toshkent" required></label>
+            <label class="form-control form-image-field"><span>Mashina rasmi <small>(ixtiyoriy)</small></span><input id="listing-image" type="file" accept="image/*"><span class="file-note" id="file-note">Rasm tanlash (JPG, PNG)</span></label>
+            <label class="form-control form-description"><span>Tavsif</span><textarea id="listing-description" rows="3" maxlength="500" placeholder="Avtomobil haqida qisqacha ma'lumot..." required></textarea></label>
+          </div>
+          <button class="button button-yellow submit-listing" type="submit">E'lonni joylashtirish <span aria-hidden="true">↗</span></button>
+          <p class="form-disclaimer">Demo rejim: e'lonlar ushbu brauzerda saqlanadi.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">CZ</span><span>CARZONE<span class="brand-dot">.</span>UZ</span></a>
+      <p>Avtomobilingizni toping. Yoki yangi egasini.</p>
+      <a class="footer-contact" href="mailto:info@carzone.uz">Aloqa <span>↗</span></a>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year"></span> CARZONE.UZ. Barcha huquqlar himoyalangan.</span><span>Sayt yaratuvchisi: <strong>Sharipov Sanjar</strong></span></div>
+  </footer>
+
+  <div class="modal-backdrop" id="login-modal" hidden>
+    <section class="modal login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="Yopish">×</button>
+      <div class="modal-brand-icon">CZ</div>
+      <div class="eyebrow"><span class="eyebrow-line"></span> SHAXSIY KABINET</div>
+      <h2 id="login-title">Xush kelibsiz!</h2>
+      <p class="modal-intro">Davom etish uchun telefon raqamingizni kiriting.</p>
+      <form id="login-form">
+        <label class="form-control login-phone"><span>Telefon raqami</span><input id="login-phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" pattern="[+]?[0-9\s]{9,18}" required></label>
+        <button class="button button-yellow modal-action" id="send-code" type="submit">Telegram orqali kod olish <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="telegram-instructions" id="telegram-instructions" hidden>
+        <p>Telegram botda <strong>Start</strong> tugmasini bosing, so'ng shu sahifaga qayting.</p>
+        <a class="button button-yellow modal-action" id="telegram-link" href="#" target="_blank" rel="noopener noreferrer">Telegram avtomatik ochilmasa, shu yerni bosing <span aria-hidden="true">↗</span></a>
+        <p class="telegram-wait-status" id="telegram-wait-status" role="status">Botdagi Start tugmasi bosilishini kutyapmiz...</p>
+      </div>
+      <div id="code-step" hidden>
+        <div class="demo-notice" id="code-notice">Telegram botda Start tugmasini bosgach, kod yuboriladi. Kod 3 daqiqa amal qiladi va bir marta ishlatiladi.</div>
+        <form id="code-form">
+          <label class="form-control"><span>6 xonali tasdiqlash kodi</span><input id="login-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="123456" required></label>
+          <button class="button button-dark modal-action" type="submit">Kirish</button>
+        </form>
+      </div>
+      <div class="login-session" id="login-session" hidden>
+        <p id="login-session-label"></p>
+        <button class="button button-dark modal-action" id="logout-button" type="button">Chiqish</button>
+      </div>
+      <p class="login-status" id="login-status" role="status"></p>
+      <p class="modal-footnote">Kirish orqali foydalanish shartlariga rozilik bildirasiz.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="detail-modal" hidden>
+    <section class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="Yopish">×</button>
+      <div id="detail-content"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

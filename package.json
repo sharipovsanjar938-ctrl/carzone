@@ -1,0 +1,19 @@
+{
+  "name": "carzone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CARZONE.UZ avtomobil bozori va Telegram orqali tasdiqlanadigan kirish",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check script.js && node --check lib/config.js && node --check lib/database.js && node --check lib/api.js && node --check api/auth/start.js && node --check api/auth/verify.js && node --check api/auth/status.js && node --check api/auth/me.js && node --check api/auth/logout.js && node --check api/telegram/webhook.js && node --check scripts/migrate-sqlite-to-neon.js && node --check scripts/set-telegram-webhook.js",
+    "migrate:neon": "node scripts/migrate-sqlite-to-neon.js",
+    "telegram:set-webhook": "node scripts/set-telegram-webhook.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

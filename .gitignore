@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+node_modules/
+backups/
+carzone.sqlite
+carzone.sqlite-shm
+carzone.sqlite-wal
